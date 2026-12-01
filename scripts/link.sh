@@ -89,6 +89,9 @@ main() {
   link_file "${ROOT_DIR}/bin/ai-usage-claude" "${HOME}/.local/bin/ai-usage-claude"
   link_file "${ROOT_DIR}/bin/ai-usage-codex" "${HOME}/.local/bin/ai-usage-codex"
 
+  log "Link Cursor settings"
+  link_file "${ROOT_DIR}/ai/cursor/.cursor/statusline.js" "${HOME}/.cursor/statusline.js"
+
   log "Link Codex settings"
   link_tree "${ROOT_DIR}/ai/codex" "${HOME}"
   link_file "${ROOT_DIR}/shared/ai/AGENTS.md" "${HOME}/.codex/AGENTS.md"
