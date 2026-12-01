@@ -1,0 +1,32 @@
+{
+  "session_id": "abc123",
+  "session_name": "dictcat",
+  "transcript_path": "/tmp/transcript.jsonl",
+  "render_width_chars": 120,
+  "cwd": "/Users/me/Program/dictcat",
+  "autorun": false,
+  "model": {
+    "id": "composer-2.5",
+    "display_name": "Composer 2.5",
+    "param_summary": "(Thinking)",
+    "max_mode": false
+  },
+  "workspace": {
+    "current_dir": "/Users/me/Program/dictcat",
+    "project_dir": "/Users/me/Program/dictcat/.cursor/transcripts",
+    "added_dirs": []
+  },
+  "version": "2026.10.22",
+  "context_window": {
+    "total_input_tokens": 15234,
+    "total_output_tokens": null,
+    "context_window_size": 200000,
+    "used_percentage": 34.5,
+    "remaining_percentage": 65.5,
+    "current_usage": null
+  },
+  "worktree": {
+    "name": "pet-panel",
+    "path": "/Users/me/.cursor/worktrees/dictcat/pet-panel"
+  }
+}
