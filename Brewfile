@@ -26,15 +26,16 @@ brew "trivy"
 brew "uv"
 brew "xcodegen"
 brew "xcode-build-server"
-brew "zsh-autocomplete"
-brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
 cask "alfred"
 # cask "kiro-cli" # 既にインストール済みだとエラーになるためコメントアウト
 cask "appcleaner"
+cask "claude"
+# npm では入れない。理由は docs/decisions/0004-claude-code-homebrew.md
 cask "claude-code"
 cask "codex"
+cask "cursor"
 cask "discord"
 cask "docker-desktop"
 cask "figma"
@@ -44,7 +45,6 @@ cask "jordanbaird-ice@beta"
 cask "karabiner-elements"
 cask "keyboardcleantool"
 cask "menubarx"
-cask "notchnook"
 cask "stablyai/orca/orca"
 cask "postman"
 cask "readdle-spark"
@@ -53,7 +53,6 @@ cask "shottr"
 cask "slack"
 cask "visual-studio-code"
 cask "voiceink"
-cask "vrew"
 cask "zoom"
 
 # Font
@@ -61,4 +60,5 @@ cask "font-noto-sans-jp"
 cask "font-zen-kaku-gothic-new"
 
 # Manual installs
-## pen.devはGUIからのみインストール可能
+# pen.dev GUIからのみインストール可能
+# Figxit GUIからのみインストール可能
