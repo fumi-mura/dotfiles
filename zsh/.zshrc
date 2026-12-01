@@ -1,9 +1,5 @@
-# Kiro CLI pre block. Keep at the top of this file.
-[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh"
-
-# zsh-autocomplete は compinit を内部で実行するため、compdef より前に読み込む
-source /opt/homebrew/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Added by Kiro CLI
+# case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="${PATH:+$PATH:}$HOME/.local/bin" ;; esac
 
 # Terminal
 source ~/.zsh/git-prompt.sh
@@ -37,6 +33,8 @@ eval "$(rbenv init - zsh)"
 
 # aqua
 export PATH="${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua}/bin:$PATH"
+
+export PATH="$HOME/Program/polyshot/Scripts:$PATH"
 
 # Alias
 ## Linux
@@ -92,11 +90,10 @@ alias tgf='terragrunt hclfmt'
 alias tgap='terragrunt run-all plan'
 alias tgaa='terragrunt run-all apply'
 
-# Added by Antigravity IDE
-export PATH="/Users/fumiakimuramatsu/.antigravity-ide/antigravity-ide/bin:$PATH"
+autoload -Uz compinit && compinit
+
+# Figxit: Kiro CLI 3.0 で廃止された補完ポップアップの代わり
+[[ -x /Applications/Figxit.app/Contents/MacOS/figxit-engine ]] && eval "$('/Applications/Figxit.app/Contents/MacOS/figxit-engine' init zsh)"
 
 # 他のプラグインが定義した widget もハイライト対象にするため、最後に読み込む
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# Kiro CLI post block. Keep at the bottom of this file.
-[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
