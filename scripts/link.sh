@@ -102,6 +102,9 @@ main() {
   link_tree "${ROOT_DIR}/ai/gemini" "${HOME}"
   link_file "${ROOT_DIR}/shared/ai/AGENTS.md" "${HOME}/.gemini/GEMINI.md"
   link_tree "${ROOT_DIR}/shared/ai/skills" "${HOME}/.gemini/skills"
+
+  log "Copy Claude settings into repos"
+  "${SCRIPT_DIR}/sync-claude-repos.sh"
 }
 
 main "$@"
