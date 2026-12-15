@@ -5,7 +5,8 @@ set -uo pipefail
 
 TEST_DIR="$(cd "$(dirname "$0")" && pwd)"
 MAS_SH="$(cd "${TEST_DIR}/.." && pwd)/mas.sh"
-WORK="$(mktemp -d)"
+# 作れないまま進むと偽の mas を置けず、本物の mas install が App Store から入れ始める
+WORK="$(mktemp -d)" || { echo "一時フォルダを作れない" >&2; exit 1; }
 trap 'rm -rf "${WORK}"' EXIT
 
 failures=0
