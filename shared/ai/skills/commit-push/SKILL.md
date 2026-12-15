@@ -11,7 +11,7 @@ description: commitして、pushする
 4. `git log --oneline -5` で最近のコミットメッセージを確認する
 5. Conventional Commits に従ったコミットメッセージを作る
 6. `git commit` を実行する
-7. `git push` を実行する
+7. `git pull --rebase --autostash` で取り込んでから、`git push` を実行する（GitHub Actions などがリモートに足したコミットで、push が断られないようにする）
 
 ## Format
 
