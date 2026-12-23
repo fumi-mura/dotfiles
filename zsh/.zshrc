@@ -10,11 +10,23 @@ GIT_PS1_SHOWUPSTREAM=auto
 setopt PROMPT_SUBST ; PS1='%F{cyan}Fumis MBA%f %~ %F{red}$(__git_ps1 "(%s)")%f \$ '
 
 # Claude
-# 個人アカウント。~/.claude で個人アカウントにログインしていて、dotfiles のリンクもそこに張るので、設定フォルダを分けない
+## 個人アカウント。~/.claude で個人アカウントにログインしていて、dotfiles のリンクもそこに張るので、設定フォルダを分けない
 alias claude-personal='claude'
 
-# チームアカウント
+## チームアカウント
 alias claude-team='CLAUDE_CONFIG_DIR=~/.claude-team claude'
+
+## デスクトップアプリ
+alias claude-app-personal='open -n -a Claude'
+
+claude-app-aillis() {
+  local dir="$HOME/Library/Application Support/Claude-Aillis"
+  if pgrep -f "user-data-dir=$dir" >/dev/null; then
+    echo "aillis用はすでに起動中です"
+    return
+  fi
+  open -n -a Claude --args --user-data-dir="$dir"
+}
 
 # Git
 export PATH=/usr/local/bin/git:$PATH
@@ -33,6 +45,10 @@ eval "$(rbenv init - zsh)"
 
 # aqua
 export PATH="${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua}/bin:$PATH"
+
+# tfenv
+# HashiCorp の署名鍵漏洩のおそれ (HCSEC-2026-64) の調査が終わるまで、未導入の版を自動で取ってこない
+export TFENV_AUTO_INSTALL=false
 
 export PATH="$HOME/Program/polyshot/Scripts:$PATH"
 
