@@ -406,6 +406,7 @@
   },
   "sandbox": {
     "enabled": true,
+    "excludedCommands": ["gh *"],
     "network": {
       "allowedDomains": [
         "github.com",
