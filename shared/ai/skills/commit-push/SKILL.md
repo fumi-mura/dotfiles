@@ -11,7 +11,7 @@ description: commitして、pushする
 4. `git log --oneline -5` で最近のコミットメッセージを確認する
 5. Conventional Commits に従ったコミットメッセージを作る
 6. `git commit` を実行する
-7. `git pull --rebase --autostash` で取り込んでから、`git push` を実行する（GitHub Actions などがリモートに足したコミットで、push が断られないようにする）
+7. `git pull --rebase --autostash` で取り込んでから、`git push` を実行する（GitHub Actions などがリモートに足したコミットで、push が断られないようにする）。リモートにまだないブランチは、取り込まずに `git push -u origin HEAD` で送る
 
 ## Format
 
@@ -49,4 +49,6 @@ description: commitして、pushする
 - 自動生成ファイルや一時ファイルが含まれていないか確認する
 - ステージング前後で必ず差分を確認する
 - `.env` や認証情報ファイルは含めない
-- `main` ブランチで作業している場合は、直接 push してよいか事前に確認する
+- `main` への push の確認は、リポジトリの `AGENTS.md` に決まりがあればそれに従う。なければ次のとおり
+  - 個人のリポジトリ: 確認せずに進める。push で本番に自動で反映される変更（Worker のデプロイなど）を含むときだけ、反映されるものを伝えて確認する
+  - AillisInc のリポジトリ: 事前に確認する
